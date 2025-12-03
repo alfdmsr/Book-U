@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets ?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" prefHeight="400.0" prefWidth="600.0" spacing="20" style="-fx-background-color: #f0f0f0;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="booku.ui.controller.LoginController">
+    <children>
+        <Label text="Masuk">
+            <font>
+                <Font name="Poppins" size="36.0" />
+            </font>
+        </Label>
+        <VBox alignment="CENTER" prefWidth="300.0" spacing="15" style="-fx-background-color: white; -fx-padding: 30; -fx-background-radius: 10;">
+            <children>
+                <TextField fx:id="usernameField" promptText="Username" />
+                <PasswordField fx:id="passwordField" promptText="Kata Sandi" />
+                <Button fx:id="loginButton" mnemonicParsing="false" onAction="#handleLoginButtonAction" prefHeight="40.0" prefWidth="250.0" style="-fx-background-color: #007bff; -fx-text-fill: white; -fx-font-weight: bold;" text="Masuk" />
+                <Hyperlink fx:id="forgotPasswordLink" onAction="#handleForgotPasswordLinkAction" text="Lupa Kata Sandi?" />
+                <Hyperlink fx:id="registerLink" onAction="#handleRegisterLinkAction" text="Belum punya akun? Daftar di sini!" />
+            </children>
+        </VBox>
+    </children>
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+</VBox>

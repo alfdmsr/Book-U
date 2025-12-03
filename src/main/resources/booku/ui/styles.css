@@ -1,0 +1,17 @@
+@font-face {
+    font-family: 'Poppins';
+    src: url('booku/ui/fonts/Poppins-Regular.ttf');
+}
+
+@font-face {
+    font-family: 'Poppins Bold';
+    src: url('booku/ui/fonts/Poppins-Bold.ttf');
+}
+
+.text-poppins {
+    -fx-font-family: 'Poppins';
+}
+
+.text-poppins-bold {
+    -fx-font-family: 'Poppins Bold';
+}

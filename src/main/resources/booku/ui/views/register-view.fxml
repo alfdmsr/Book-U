@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" prefHeight="600.0" prefWidth="450.0" spacing="20" style="-fx-background-color: #f0f0f0;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="booku.ui.controller.RegisterController">
+    <children>
+        <Label text="Daftar">
+            <font>
+                <Font name="System Bold" size="36.0" />
+            </font>
+        </Label>
+        <VBox alignment="CENTER" prefWidth="350.0" spacing="12" style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 10;">
+            <children>
+                <TextField fx:id="namaLengkapField" promptText="Nama Lengkap" />
+                <TextField fx:id="usernameField" promptText="Nama Pengguna" />
+                <TextField fx:id="emailField" promptText="Email" />
+                <TextField fx:id="nimField" promptText="NIM" />
+                <PasswordField fx:id="passwordField" promptText="Kata Sandi" />
+                <PasswordField fx:id="konfirmasiField" promptText="Konfirmasi Kata Sandi" />
+                <Button fx:id="registerButton" mnemonicParsing="false"
+                        onAction="#handleRegisterButtonAction" prefHeight="40.0" prefWidth="300.0" style="-fx-background-color: #007bff; -fx-text-fill: white; -fx-font-weight: bold;" text="Daftar" />
+                <Button fx:id="backButton" mnemonicParsing="false" onAction="#handleBackButtonAction" prefWidth="300.0" style="-fx-background-color: transparent; -fx-text-fill: #007bff; -fx-cursor: hand;" text="&lt; Kembali ke Masuk" underline="true" />
+            </children>
+        </VBox>
+    </children>
+    <padding>
+        <Insets bottom="20.0 " left="20.0" right="20.0" top="20.0" />
+    </padding>
+</VBox>
