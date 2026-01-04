@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="TOP_CENTER" prefWidth="500.0" spacing="20.0" styleClass="confirmation-card" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="booku.ui.controller.AjukanPeminjamanPopupController">
+    <stylesheets>
+        <URL value="@/booku/ui/styles.css" />
+    </stylesheets>
+
+    <children>
+        <VBox alignment="CENTER" spacing="5.0">
+            <children>
+                <Label text="Konfirmasi Peminjaman" style="-fx-font-family: 'Poppins'; -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #333;" />
+                <Label text="Pastikan data di bawah ini sudah benar sebelum mengirim." style="-fx-font-family: 'Poppins'; -fx-font-size: 12px; -fx-text-fill: #888;" />
+            </children>
+        </VBox>
+
+        <VBox styleClass="summary-box" spacing="10.0">
+            <children>
+                <Label text="Buku yang akan dipinjam:" style="-fx-font-size: 11px; -fx-text-fill: #777;" />
+
+                <HBox alignment="CENTER_LEFT" spacing="15.0">
+                    <children>
+                        <VBox HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label fx:id="bookTitleLabel" styleClass="summary-book-title" text="Judul Buku Disini" wrapText="true" />
+                            </children>
+                        </VBox>
+
+                        <HBox alignment="CENTER" spacing="5.0" styleClass="detail-point-badge">
+                            <children>
+                                <Label text="💎" style="-fx-font-size: 14px;" />
+                                <Label fx:id="pointsLabel" styleClass="detail-point-text" text="50 Poin" style="-fx-font-size: 14px;" />
+                            </children>
+                        </HBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+        <VBox spacing="8.0" VBox.vgrow="ALWAYS">
+            <children>
+                <Label text="Pesan untuk Pemilik (Wajib diisi):" styleClass="input-label" />
+                <Label text="Saran: Ajak ketemuan di tempat umum (Kantin/Perpus)." style="-fx-font-size: 11px; -fx-text-fill: #999; -fx-font-style: italic;" />
+
+                <TextArea fx:id="messageTextArea" prefHeight="120.0" promptText="Halo, saya ingin meminjam buku ini. Bisa bertemu di Perpustakaan besok jam 10 pagi?" styleClass="input-text-area" wrapText="true" />
+            </children>
+        </VBox>
+
+        <HBox alignment="CENTER_RIGHT" spacing="15.0">
+            <children>
+                <Button mnemonicParsing="false" onAction="#handleCancelAction" styleClass="secondary-button" text="Batal" prefHeight="40.0" prefWidth="100.0" />
+
+                <Button fx:id="sendButton" mnemonicParsing="false" onAction="#handleSendAction" styleClass="primary-button" text="Kirim Pengajuan" prefHeight="40.0" prefWidth="180.0" />
+            </children>
+            <VBox.margin>
+                <Insets top="10.0" />
+            </VBox.margin>
+        </HBox>
+    </children>
+</VBox>

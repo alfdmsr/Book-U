@@ -1,14 +1,15 @@
 package booku.ui.controller;
 
+import booku.dao.PenggunaDAO;
 import booku.model.Pengguna;
-import booku.service.PenggunaService;
+import booku.util.AlertHelper;
+import booku.util.NavigationHelper; // Import Helper Ajaib
+
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.PasswordField;
@@ -19,72 +20,82 @@ import java.io.IOException;
 
 public class LoginController {
 
-    // --- Elemen-elemen UI dari FXML ---
-    @FXML
-    private TextField usernameField;
-
-    @FXML
-    private PasswordField passwordField;
-
-    @FXML
-    private Button loginButton;
-
-    @FXML
-    private Hyperlink forgotPasswordLink;
-
-    @FXML
-    private Hyperlink registerLink;
-
-    private final PenggunaService penggunaService = new PenggunaService();
+    @FXML private TextField usernameField;
+    @FXML private PasswordField passwordField;
+    @FXML private Button loginButton;
+    @FXML private Hyperlink forgotPasswordLink;
+    @FXML private Hyperlink registerLink;
 
     @FXML
     protected void handleLoginButtonAction(ActionEvent event) {
         String username = usernameField.getText();
         String password = passwordField.getText();
 
-        // Validasi input sederhana
-        if (username == null || username.isEmpty() || password == null || password.isEmpty()) {
-            showAlert(Alert.AlertType.ERROR, "Login Gagal", "Username dan password harus diisi!");
+        // VALIDASI 1: Cek field kosong
+        if (username.isEmpty() || password.isEmpty()) {
+            AlertHelper.showAlert("Input Kosong", "Username dan password tidak boleh kosong!");
             return;
         }
-        Pengguna loggedInUser = penggunaService.login(username, password);
 
-        if (loggedInUser != null) {
-            // Login berhasil
-            showAlert(Alert.AlertType.INFORMATION, "Login Berhasil", "Selamat datang, " + loggedInUser.getNamaLengkap() + "!");
-            // TODO: Di sini nanti akan pindah ke layar Dashboard
-            System.out.println("Pengguna yang login: " + loggedInUser);
+        PenggunaDAO penggunaDAO = new PenggunaDAO();
+        Pengguna pengguna = penggunaDAO.findByUsername(username);
+
+        // LOGIKA LOGIN
+        if (pengguna != null && org.mindrot.jbcrypt.BCrypt.checkpw(password, pengguna.getPasswordHash())) {
+
+            // --- PERBAIKAN BUG LOGIN DIBLOKIR ---
+            // Cek status aktif (boolean) dari database
+            if (!pengguna.isActive()) {
+                AlertHelper.showAlert("Akses Ditolak",
+                        "Maaf, akun Anda telah DINONAKTIFKAN/DIBLOKIR oleh Admin.\n\nSilakan hubungi administrator untuk info lebih lanjut.");
+                return; // STOP! Jangan lanjut ke dashboard.
+            }
+            // -------------------------------------
+
+            try {
+                if (pengguna.isAdmin()) {
+                    // --- ADMIN ---
+                    NavigationHelper.switchScene(event, "/booku/ui/views/admin-dashboard-view.fxml", "Book-U - Dashboard Admin");
+
+                } else {
+                    // --- USER BIASA ---
+                    FXMLLoader userLoader = new FXMLLoader(getClass().getResource("/booku/ui/views/dashboard-view.fxml"));
+                    Parent userRoot = userLoader.load();
+
+                    DashboardController userController = userLoader.getController();
+                    Stage currentStage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+
+                    userController.setPrimaryStage(currentStage);
+                    userController.setUserData(pengguna);
+
+                    Scene userScene = new Scene(userRoot);
+                    currentStage.setScene(userScene);
+                    currentStage.setTitle("Book-U - Dashboard");
+
+                    currentStage.setMaximized(false);
+                    currentStage.setMaximized(true);
+
+                    currentStage.show();
+                }
+
+            } catch (IOException e) {
+                e.printStackTrace();
+                AlertHelper.showAlert("System Error", "Tidak dapat memuat dashboard. Hubungi Admin.");
+            }
+
         } else {
-            showAlert(Alert.AlertType.ERROR, "Login Gagal", "Username atau password salah.");
+            AlertHelper.showAlert("Login Gagal", "Username atau password salah. Silakan coba lagi.");
         }
     }
 
     @FXML
     protected void handleForgotPasswordLinkAction(ActionEvent event) {
-        // fitur masih dalam tahap pengembangan
-        showAlert(Alert.AlertType.INFORMATION, "Info", "Fitur 'Lupa Kata Sandi' masih dalam tahap pengembangan! Staytune yaa hehe:).");
+        AlertHelper.showAlert("Segera Hadir", "Fitur 'Lupa Kata Sandi' masih dalam tahap pengembangan!");
     }
 
     @FXML
     protected void handleRegisterLinkAction(ActionEvent event) {
-        try {
-            Parent root = FXMLLoader.load(getClass().getResource("/booku/ui/views/register-view.fxml"));
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            Scene scene = new Scene(root);
-            stage.setScene(scene);
-            stage.setTitle("Book-U - Daftar");
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-            showAlert(Alert.AlertType.ERROR, "Error", "Tidak dapat memuat layar registrasi!");
-        }
-    }
-
-    private void showAlert(Alert.AlertType alertType, String title, String message) {
-        Alert alert = new Alert(alertType);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        // --- REGISTER: Pake Helper biar konsisten Full Screen ---
+        NavigationHelper.switchScene(event, "/booku/ui/views/register-view.fxml", "Book-U - Daftar");
     }
 }

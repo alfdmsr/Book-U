@@ -11,11 +11,12 @@ public class Pengguna {
     private String email;
     private String nim;
     private String peran;
+    private boolean isActive;
     private LocalDate tanggalDaftar;
 
     public Pengguna() {}
 
-    public Pengguna(int id, String nama, String email, String passwordHash, String role) {
+    public Pengguna(int idPengguna, String username, String email, String passwordHash, String namaLengkap, String nim, String peran, LocalDate tanggalDaftar, boolean isActive) {
         this.idPengguna = idPengguna;
         this.username = username;
         this.passwordHash = passwordHash;
@@ -23,6 +24,7 @@ public class Pengguna {
         this.email = email;
         this.nim = nim;
         this.peran = peran;
+        this.isActive = isActive;
         this.tanggalDaftar = tanggalDaftar;
     }
 
@@ -60,8 +62,10 @@ public class Pengguna {
         return tanggalDaftar;
     }
 
+    public boolean isActive() { return isActive; }
+
     // Setter
-    public void setIdPengguna(int id) {
+    public void setIdPengguna(int idPengguna) {
         this.idPengguna = idPengguna;
     }
 
@@ -93,9 +97,13 @@ public class Pengguna {
         this.peran = peran;
     }
 
+    public void setActive(boolean active) {
+        isActive = active;
+    }
+
     // method untuk mengecek apakah penggguna adalah admin atau bukan
     public boolean isAdmin() {
-        return "pustakawan".equals(this.peran);
+        return "admin".equals(this.peran);
     }
 
     @Override

@@ -12,8 +12,14 @@ public class HelloApplication extends Application {
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("/booku/ui/views/welcome-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load());
+
         stage.setTitle("Book-U - Selamat Datang");
         stage.setScene(scene);
+
+        // --- TAMBAHKAN BARIS INI ---
+        stage.setMaximized(true);
+        // ---------------------------
+
         stage.show();
     }
 

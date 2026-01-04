@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="700.0" prefWidth="1100.0" styleClass="root-pane" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="booku.ui.controller.DashboardController">
+    <stylesheets>
+        <URL value="@/booku/ui/styles.css" />
+    </stylesheets>
+
+    <fx:define>
+        <ToggleGroup fx:id="navigationToggleGroup" />
+    </fx:define>
+
+    <left>
+        <VBox prefWidth="250.0" spacing="10.0" styleClass="sidebar">
+            <children>
+                <VBox styleClass="sidebar-logo-container">
+                    <children>
+                        <ImageView fitHeight="50.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@/booku/ui/images/logo Book-U app.png" />
+                            </image>
+                        </ImageView>
+                        <Label text="Book-U" textFill="WHITE" style="-fx-font-weight: bold; -fx-font-size: 18px;">
+                            <VBox.margin>
+                                <Insets top="10.0" />
+                            </VBox.margin>
+                        </Label>
+                    </children>
+                </VBox>
+
+                <Label text="MENU UTAMA" textFill="#b0b0b0" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 10 0 5 10;" />
+
+                <ToggleButton fx:id="navBeranda" alignment="CENTER_LEFT" maxWidth="Infinity" mnemonicParsing="false" selected="true" styleClass="nav-button" text="🏠  Beranda" toggleGroup="$navigationToggleGroup" userData="berandaView" />
+
+                <ToggleButton fx:id="navCari" alignment="CENTER_LEFT" maxWidth="Infinity" mnemonicParsing="false" styleClass="nav-button" text="🔍  Cari Buku" toggleGroup="$navigationToggleGroup" userData="cariBukuView" />
+
+                <ToggleButton fx:id="navAktivitas" alignment="CENTER_LEFT" maxWidth="Infinity" mnemonicParsing="false" styleClass="nav-button" text="📖  Aktivitas Saya" toggleGroup="$navigationToggleGroup" userData="aktivitasBukuView" />
+
+                <ToggleButton fx:id="navProfil" alignment="CENTER_LEFT" maxWidth="Infinity" mnemonicParsing="false" styleClass="nav-button" text="👤  Profil Saya" toggleGroup="$navigationToggleGroup" userData="profilView" />
+
+                <Region VBox.vgrow="ALWAYS" /> <Button fx:id="logoutButton" maxWidth="Infinity" mnemonicParsing="false" onAction="#handleLogoutButtonAction" styleClass="logout-button-sidebar" text="Keluar Akun">
+                <graphic>
+                    <Label text="🚪" textFill="WHITE"/>
+                </graphic>
+                <padding>
+                    <Insets bottom="10.0" top="10.0" />
+                </padding>
+            </Button>
+            </children>
+        </VBox>
+    </left>
+
+    <center>
+        <BorderPane>
+            <top>
+                <HBox styleClass="dashboard-top-bar">
+                    <children>
+                        <HBox alignment="CENTER_RIGHT" spacing="15.0" styleClass="user-profile-container">
+                            <children>
+                                <VBox alignment="CENTER_RIGHT">
+                                    <children>
+                                        <Label fx:id="greetingLabel" text="Halo, Mahasiswa" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #333;" />
+                                        <Label text="Mahasiswa Aktif" style="-fx-font-size: 11px; -fx-text-fill: #757575;" />
+                                    </children>
+                                </VBox>
+                                <StackPane>
+                                    <Circle fill="#2541B2" radius="20.0" />
+                                    <Label text="U" textFill="WHITE" style="-fx-font-weight: bold;" />
+                                </StackPane>
+                            </children>
+                        </HBox>
+                    </children>
+                </HBox>
+            </top>
+
+            <center>
+                <StackPane fx:id="contentStackPane" style="-fx-background-color: #F4F6F8;"> <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+                    <children>
+
+                        <VBox fx:id="berandaView" spacing="25.0">
+                            <children>
+                                <Label text="Ringkasan Poin" styleClass="label-title" />
+
+                                <HBox spacing="20.0">
+                                    <children>
+                                        <HBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <VBox styleClass="stat-icon-box">
+                                                    <Label text="💎" styleClass="stat-icon-text"/>
+                                                </VBox>
+                                                <VBox>
+                                                    <Label fx:id="totalPointLabel" styleClass="stat-value" text="100" />
+                                                    <Label styleClass="stat-label" text="Total Poin Tersedia" />
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+
+                                        <HBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <VBox styleClass="stat-icon-box" style="-fx-background-color: #FFF3E0;">
+                                                    <Label text="📚" styleClass="stat-icon-text"/>
+                                                </VBox>
+                                                <VBox>
+                                                    <Label fx:id="bukuDipinjamLabel" styleClass="stat-value" text="5" style="-fx-text-fill: #F57C00;" />
+                                                    <Label styleClass="stat-label" text="Buku Sedang Dipinjam" />
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+
+                                        <HBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <VBox styleClass="stat-icon-box" style="-fx-background-color: #E8F5E9;">
+                                                    <Label text="🤝" styleClass="stat-icon-text"/>
+                                                </VBox>
+                                                <VBox>
+                                                    <Label fx:id="bukuDitawarkanLabel" styleClass="stat-value" text="3" style="-fx-text-fill: #43A047;" />
+                                                    <Label styleClass="stat-label" text="Buku Ditawarkan" />
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </HBox>
+
+                                <Label text="Buku Terpopuler Minggu Ini" styleClass="section-title">
+                                    <VBox.margin>
+                                        <Insets top="10.0" />
+                                    </VBox.margin>
+                                </Label>
+
+                                <ScrollPane fx:id="popularBooksScrollPane" fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
+                                    <content>
+                                        <TilePane fx:id="popularBooksTilePane" alignment="TOP_CENTER" tileAlignment="TOP_CENTER" hgap="20.0" vgap="20.0" prefColumns="4" style="-fx-padding: 10;">
+                                        </TilePane>
+                                    </content>
+                                </ScrollPane>
+                            </children>
+                        </VBox>
+
+                        <VBox fx:id="cariBukuView" spacing="20.0" visible="false">
+                            <children>
+                                <Label text="Katalog Perpustakaan" styleClass="label-title" />
+
+                                <HBox spacing="15.0" styleClass="search-form-container">
+                                    <children>
+                                        <TextField fx:id="searchField" promptText="Ketik judul buku, penulis, atau ISBN..." styleClass="input-field" HBox.hgrow="ALWAYS" style="-fx-font-size: 14px; -fx-padding: 12;" />
+                                        <ComboBox fx:id="filterComboBox" prefWidth="180.0" styleClass="filter-combo-box" promptText="Filter Kategori"/>
+                                        <Button fx:id="searchButton" mnemonicParsing="false" onAction="#handleSearchAction" styleClass="primary-button" text="🔍 Cari Buku" prefHeight="45.0"/>
+                                    </children>
+                                </HBox>
+
+                                <ScrollPane fx:id="searchResultsScrollPane" fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: transparent; -fx-background: transparent;" VBox.vgrow="ALWAYS">
+                                    <content>
+                                        <TilePane fx:id="searchResultsTilePane" alignment="TOP_CENTER"  tileAlignment="TOP_CENTER" hgap="20.0" vgap="20.0" style="-fx-padding: 10;"></TilePane>
+                                    </content>
+                                </ScrollPane>
+                            </children>
+                        </VBox>
+
+                        <VBox fx:id="aktivitasBukuView" visible="false" spacing="10.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1">
+                            <children>
+                                <Label text="Aktivitas Buku" styleClass="label-title">
+                                    <VBox.margin>
+                                        <Insets bottom="5.0" />
+                                    </VBox.margin>
+                                </Label>
+
+                                <AnchorPane style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.05), 15, 0, 0, 5);" VBox.vgrow="ALWAYS">
+                                    <children>
+                                        <VBox prefWidth="240.0" spacing="10.0" style="-fx-background-color: #FAFAFA; -fx-background-radius: 15 0 0 15; -fx-border-color: #EEEEEE; -fx-border-width: 0 1 0 0;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                            <padding>
+                                                <Insets bottom="20.0" left="15.0" right="15.0" top="30.0" />
+                                            </padding>
+                                            <children>
+                                                <Label text="NAVIGASI" textFill="#999" style="-fx-font-family: 'Poppins'; -fx-font-size: 11px; -fx-font-weight: bold;" />
+
+                                                <HBox fx:id="hboxBukuPinjam" alignment="CENTER_LEFT" prefHeight="50.0" spacing="12.0" style="-fx-background-color: #E3F2FD; -fx-background-radius: 10; -fx-cursor: hand;">
+                                                    <padding>
+                                                        <Insets left="15.0" />
+                                                    </padding>
+                                                    <children>
+                                                        <Label text="📖" style="-fx-font-size: 16px;" />
+                                                        <Label fx:id="labelNavPinjam" text="Peminjaman Saya" textFill="#1565C0" style="-fx-font-family: 'Poppins'; -fx-font-weight: bold; -fx-font-size: 13px;" />
+                                                    </children>
+                                                </HBox>
+
+                                                <HBox fx:id="hboxBukuTawarkan" alignment="CENTER_LEFT" prefHeight="50.0" spacing="12.0" style="-fx-background-color: transparent; -fx-background-radius: 10; -fx-cursor: hand;">
+                                                    <padding>
+                                                        <Insets left="15.0" />
+                                                    </padding>
+                                                    <children>
+                                                        <Label text="🏷" style="-fx-font-size: 16px;" />
+                                                        <Label fx:id="labelNavTawar" text="Penawaran Saya" textFill="#666" style="-fx-font-family: 'Poppins'; -fx-font-weight: normal; -fx-font-size: 13px;" />
+                                                    </children>
+                                                </HBox>
+
+                                                <Region VBox.vgrow="ALWAYS" />
+
+                                                <Button fx:id="tambahBukuButton" mnemonicParsing="false" onAction="#handleTambahBukuAction" styleClass="primary-button" text="+ Tambah Buku Baru" maxWidth="Infinity" prefHeight="45.0" />
+                                            </children>
+                                        </VBox>
+
+                                        <StackPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="241.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                            <padding>
+                                                <Insets top="20" right="20" bottom="20" left="20"/>
+                                            </padding>
+                                            <children>
+                                                <AnchorPane fx:id="pinjamView" visible="false">
+                                                    <children>
+                                                        <TableView fx:id="tableBuku" styleClass="modern-table" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                                            <columns>
+                                                                <TableColumn fx:id="colJudul" prefWidth="200.0" text="Judul Buku" />
+                                                                <TableColumn fx:id="colPenulis" prefWidth="150.0" text="Pemilik" />
+                                                                <TableColumn fx:id="colStatus" prefWidth="150.0" text="Status" />
+                                                                <TableColumn fx:id="colAksi" prefWidth="100.0" text="Aksi" visible="false"/>
+                                                                <TableColumn fx:id="colAksiPeminjam" prefWidth="180.0" text="Tindakan" />
+                                                            </columns>
+                                                            <columnResizePolicy>
+                                                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                                            </columnResizePolicy>
+                                                        </TableView>
+                                                    </children>
+                                                </AnchorPane>
+
+                                                <AnchorPane fx:id="tawarkanView" visible="false">
+                                                    <children>
+                                                        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: white;" vbarPolicy="AS_NEEDED" hbarPolicy="NEVER" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                                                            <content>
+                                                                <HBox spacing="15.0" alignment="TOP_CENTER">
+                                                                    <children>
+                                                                        <VBox fx:id="kolomMenunggu" HBox.hgrow="ALWAYS" style="-fx-background-color: #FFF8E1; -fx-background-radius: 12;" spacing="10.0">
+                                                                            <padding><Insets top="15" right="10" bottom="15" left="10"/></padding>
+                                                                            <Label text="⏳ Menunggu Respon" style="-fx-font-family: 'Poppins'; -fx-font-weight: bold; -fx-text-fill: #F57F17; -fx-padding: 0 0 5 0;"/>
+                                                                            <VBox fx:id="containerMenunggu" spacing="10.0" />
+                                                                        </VBox>
+
+                                                                        <VBox fx:id="kolomDipinjam" HBox.hgrow="ALWAYS" style="-fx-background-color: #E3F2FD; -fx-background-radius: 12;" spacing="10.0">
+                                                                            <padding><Insets top="15" right="10" bottom="15" left="10"/></padding>
+                                                                            <Label text="🤝 Sedang Dipinjam" style="-fx-font-family: 'Poppins'; -fx-font-weight: bold; -fx-text-fill: #1976D2; -fx-padding: 0 0 5 0;"/>
+                                                                            <VBox fx:id="containerDipinjam" spacing="10.0" />
+                                                                        </VBox>
+
+                                                                        <VBox fx:id="kolomTersedia" HBox.hgrow="ALWAYS" style="-fx-background-color: #F1F8E9; -fx-background-radius: 12;" spacing="10.0">
+                                                                            <padding><Insets top="15" right="10" bottom="15" left="10"/></padding>
+                                                                            <Label text="✅ Tersedia (Etalase)" style="-fx-font-family: 'Poppins'; -fx-font-weight: bold; -fx-text-fill: #388E3C; -fx-padding: 0 0 5 0;"/>
+                                                                            <VBox fx:id="containerTersedia" spacing="10.0" />
+                                                                        </VBox>
+                                                                    </children>
+                                                                </HBox>
+                                                            </content>
+                                                        </ScrollPane>
+                                                    </children>
+                                                </AnchorPane>
+                                            </children>
+                                        </StackPane>
+                                    </children>
+                                </AnchorPane>
+                            </children>
+                        </VBox>
+
+                        <VBox fx:id="profilView" alignment="CENTER" visible="false">
+                            <children>
+                                <Label text="Halaman Profil" styleClass="label-title" />
+                                <Label text="(Area ini akan kita desain nanti)" style="-fx-text-fill: #999;" />
+                            </children>
+                        </VBox>
+
+                    </children>
+                </StackPane>
+            </center>
+        </BorderPane>
+    </center>
+</BorderPane>

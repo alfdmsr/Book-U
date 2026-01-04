@@ -1,32 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets ?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" prefHeight="400.0" prefWidth="600.0" spacing="20" style="-fx-background-color: #f0f0f0;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="booku.ui.controller.LoginController">
+<StackPane prefHeight="600.0" prefWidth="900.0" styleClass="root-pane" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="booku.ui.controller.LoginController">
+    <stylesheets>
+        <URL value="@/booku/ui/styles.css" />
+    </stylesheets>
+
     <children>
-        <Label text="Masuk">
-            <font>
-                <Font name="Poppins" size="36.0" />
-            </font>
-        </Label>
-        <VBox alignment="CENTER" prefWidth="300.0" spacing="15" style="-fx-background-color: white; -fx-padding: 30; -fx-background-radius: 10;">
+        <HBox maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" styleClass="login-card">
             <children>
-                <TextField fx:id="usernameField" promptText="Username" />
-                <PasswordField fx:id="passwordField" promptText="Kata Sandi" />
-                <Button fx:id="loginButton" mnemonicParsing="false" onAction="#handleLoginButtonAction" prefHeight="40.0" prefWidth="250.0" style="-fx-background-color: #007bff; -fx-text-fill: white; -fx-font-weight: bold;" text="Masuk" />
-                <Hyperlink fx:id="forgotPasswordLink" onAction="#handleForgotPasswordLinkAction" text="Lupa Kata Sandi?" />
-                <Hyperlink fx:id="registerLink" onAction="#handleRegisterLinkAction" text="Belum punya akun? Daftar di sini!" />
+
+                <VBox alignment="CENTER" prefWidth="350.0" styleClass="login-sidebar">
+                    <children>
+                        <ImageView fitHeight="200.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@/booku/ui/images/logo Book-U app.png" />
+                            </image>
+                        </ImageView>
+
+                        <Label text="Book-U" textFill="WHITE" style="-fx-font-size: 28px; -fx-font-weight: bold;">
+                            <VBox.margin>
+                                <Insets top="20.0" />
+                            </VBox.margin>
+                        </Label>
+                        <Label text="Gerbang Ilmu Mahasiswa" textFill="WHITE" style="-fx-font-size: 14px; -fx-opacity: 0.9;" />
+                    </children>
+                </VBox>
+
+                <VBox alignment="CENTER_LEFT" prefWidth="450.0" styleClass="login-form-container" HBox.hgrow="ALWAYS">
+                    <children>
+
+                        <VBox spacing="5.0">
+                            <children>
+                                <Label styleClass="login-header" text="Selamat Datang!" />
+                                <Label styleClass="login-subheader" text="Silakan masuk akunmu untuk mulai meminjam." />
+                            </children>
+                            <VBox.margin>
+                                <Insets bottom="30.0" />
+                            </VBox.margin>
+                        </VBox>
+
+                        <VBox spacing="15.0">
+                            <children>
+                                <VBox spacing="5.0">
+                                    <Label text="Username" styleClass="input-label" />
+                                    <TextField fx:id="usernameField" promptText="Masukkan username" styleClass="input-field" />
+                                </VBox>
+
+                                <VBox spacing="5.0">
+                                    <Label text="Kata Sandi" styleClass="input-label" />
+                                    <PasswordField fx:id="passwordField" promptText="Masukkan kata sandi" styleClass="input-field" />
+                                    <Hyperlink fx:id="forgotPasswordLink" onAction="#handleForgotPasswordLinkAction"
+                                               styleClass="forgot-password-link" text="Lupa Kata Sandi?" alignment="CENTER_RIGHT" maxWidth="Infinity"/>
+                                </VBox>
+                            </children>
+                        </VBox>
+
+                        <Button fx:id="loginButton" mnemonicParsing="false" onAction="#handleLoginButtonAction"
+                                prefHeight="45.0" prefWidth="400.0" styleClass="primary-button" text="Masuk Sekarang">
+                            <VBox.margin>
+                                <Insets top="30.0" />
+                            </VBox.margin>
+                        </Button>
+
+                        <HBox alignment="CENTER" spacing="5.0">
+                            <children>
+                                <Label text="Belum punya akun?" styleClass="login-subheader" />
+                                <Hyperlink fx:id="registerLink" onAction="#handleRegisterLinkAction"
+                                           styleClass="register-link" text="Daftar di sini" />
+                            </children>
+                            <VBox.margin>
+                                <Insets top="20.0" />
+                            </VBox.margin>
+                        </HBox>
+
+                    </children>
+                </VBox>
+
             </children>
-        </VBox>
+        </HBox>
     </children>
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-    </padding>
-</VBox>
+</StackPane>

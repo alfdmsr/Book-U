@@ -1,17 +1,1658 @@
-@font-face {
-    font-family: 'Poppins';
-    src: url('booku/ui/fonts/Poppins-Regular.ttf');
+/* style.css - Global Stylesheet for Book-U Application */
+
+/* === 1. KONFIGURASI GLOBAL & VARIABEL === */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+.root {
+    /* DEFINISI VARIABEL WARNA (Agar konsisten) */
+    -color-primary: #2541B2;       /* Biru Utama */
+    -color-primary-dark: #1A3291;  /* Biru Gelap (Hover) */
+    -color-background: #D9D9D9;    /* Abu-abu Background */
+    -color-card: #FFFFFF;          /* Putih Card */
+    -color-text-main: #333333;     /* Hitam Soft */
+    -color-text-sub: #757575;      /* Abu-abu Teks */
+    -color-accent: #FFFFFF;        /* Putih Aksen */
+
+    /* Font Global */
+    -fx-font-family: 'Poppins', sans-serif;
+    -fx-background-color: -color-background;
 }
 
-@font-face {
-    font-family: 'Poppins Bold';
-    src: url('booku/ui/fonts/Poppins-Bold.ttf');
+/* =================================================================
+   BAGIAN BARU: WELCOME PAGE REDESIGN (SESUAI FXML BARU)
+   ================================================================= */
+
+/* Container Utama */
+.root-pane {
+    -fx-background-color: -color-background;
 }
 
-.text-poppins {
+/* Kartu Utama (Floating Card) */
+.welcome-card {
+    -fx-background-color: -color-card;
+    -fx-background-radius: 20;
+    /* Bayangan Soft 3D */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 20, 0, 0, 10);
+    -fx-padding: 40;
+}
+
+/* Area Kiri (Gambar & Motto) */
+.left-side-container {
+    -fx-alignment: CENTER;
+    -fx-spacing: 20;
+}
+
+/* Area Kanan (Form & Text) */
+.right-side-container {
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 15;
+    -fx-padding: 0 0 0 20;
+}
+
+/* Typography Khusus Welcome Page */
+.welcome-brand {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 42px;    /* Lebih Besar & Bold */
+    -fx-font-weight: 800;
+    -fx-text-fill: -color-primary;
+}
+
+.welcome-subheading {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 14px;
+    -fx-font-weight: normal;
+    -fx-text-fill: -color-text-sub;
+}
+
+.motto-text {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 14px;
+    -fx-font-style: italic;
+    -fx-text-alignment: CENTER;
+    -fx-text-fill: -color-text-main;
+    -fx-padding: 10 0 0 0;
+}
+
+/* Button Hierarchy Khusus Welcome Page */
+
+/* 1. Primary (Solid Blue) */
+.button-primary {
+    -fx-background-color: -color-primary;
+    -fx-text-fill: -color-accent;
+    -fx-font-family: 'Poppins';
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-font-size: 14px;
+}
+.button-primary:hover {
+    -fx-background-color: -color-primary-dark;
+    -fx-effect: dropshadow(three-pass-box, rgba(37, 65, 178, 0.3), 10, 0, 0, 5);
+}
+
+/* 2. Outlined (Border Blue) - PENGGANTI Secondary Button lama untuk Welcome Page */
+.button-outlined {
+    -fx-background-color: transparent;
+    -fx-border-color: -color-primary;
+    -fx-border-width: 2px;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-text-fill: -color-primary;
+    -fx-font-family: 'Poppins';
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-font-size: 14px;
+}
+.button-outlined:hover {
+    -fx-background-color: -color-primary;
+    -fx-text-fill: -color-accent;
+}
+
+/* 3. Ghost (Text Only) - PENGGANTI Guest Button lama */
+.button-ghost {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-text-sub;
+    -fx-font-family: 'Poppins';
+    -fx-underline: true;
+    -fx-cursor: hand;
+    -fx-font-size: 13px;
+}
+.button-ghost:hover {
+    -fx-text-fill: -color-primary;
+}
+
+
+/* =================================================================
+   BAGIAN LAMA: DASHBOARD, ADMIN, DLL (DIPERTAHANKAN)
+   ================================================================= */
+
+/* --- Gaya Label Umum --- */
+.label-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -color-primary;
+}
+
+.label-subtitle {
+    -fx-font-size: 16px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -color-text-main;
+}
+
+/* --- Gaya Tombol Legacy (Untuk Dashboard) --- */
+/* Tetap disimpan agar halaman lain tidak error */
+.primary-button {
+    -fx-background-color: -color-primary;
+    -fx-text-fill: #FFFFFF;
+    -fx-background-radius: 8px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-padding: 10px 25px;
+    -fx-font-size: 14px;
+}
+.primary-button:hover {
+    -fx-background-color: -color-primary-dark;
+}
+
+.secondary-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-primary;
+    -fx-border-color: -color-primary;
+    -fx-border-radius: 8px;
+    -fx-border-width: 2px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-padding: 8px 23px;
+    -fx-font-size: 14px;
+}
+.secondary-button:hover {
+    -fx-background-color: -color-primary;
+    -fx-text-fill: #FFFFFF;
+}
+
+/* --- Gaya Input Field --- */
+.input-field {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CCCCCC;
+    -fx-border-radius: 8px;
+    -fx-prompt-text-fill: #AAAAAA;
+    -fx-font-size: 14px;
+    -fx-padding: 10px 15px;
+}
+.input-field:focused {
+    -fx-border-color: -color-primary;
+    -fx-border-width: 2px;
+}
+
+/* --- Gaya Container Umum --- */
+.card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 10, 0, 0, 4);
+    -fx-padding: 20px;
+}
+
+/* === GAYA KHUSUS LOGIN/REGISTER FORM === */
+.auth-container {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 15px;
+    -fx-alignment: center;
+    -fx-spacing: 20px;
+    -fx-padding: 40px 60px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 15, 0, 0, 5);
+}
+.auth-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -color-primary;
+}
+.auth-link {
+    -fx-text-fill: -color-primary;
+    -fx-cursor: hand;
+    -fx-underline: true;
+}
+
+/* === GAYA DASHBOARD === */
+.top-nav {
+    -fx-background-color: -color-primary;
+    -fx-padding: 15px 30px;
+    -fx-alignment: center;
+    -fx-spacing: 20px;
+}
+.user-greeting {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 20px;
+    -fx-font-weight: 600;
+}
+.nav-link {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+.nav-link:hover {
+    -fx-text-fill: #B8C5F2;
+}
+.logout-button {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: -color-primary;
+    -fx-font-weight: 600;
+    -fx-background-radius: 20px;
+    -fx-padding: 8px 20px;
+    -fx-cursor: hand;
+}
+.logout-button:hover {
+    -fx-background-color: #E8EBF7;
+}
+
+/* Summary Cards */
+.summary-cards-container {
+    -fx-alignment: center;
+    -fx-spacing: 25px;
+    -fx-padding: 20px 0;
+}
+.summary-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 15px;
+    -fx-alignment: center;
+    -fx-spacing: 10px;
+    -fx-padding: 25px 40px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0, 0, 4);
+}
+.card-title {
+    -fx-text-fill: -color-text-sub;
+    -fx-font-size: 14px;
+}
+.card-value {
+    -fx-text-fill: -color-primary;
+    -fx-font-size: 24px;
+    -fx-font-weight: 700;
+}
+
+/* Popular Books */
+.popular-books-section {
+    -fx-padding: 20px 30px;
+}
+.section-title {
+    -fx-text-fill: -color-text-main;
+    -fx-font-size: 18px;
+    -fx-font-weight: 600;
+}
+.scroll-pane, .scroll-pane .viewport {
+    -fx-background-color: -color-background;
+}
+.book-cards-container {
+    -fx-spacing: 20px;
+    -fx-padding: 10px;
+}
+.book-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12px;
+    -fx-padding: 15px;
+    -fx-spacing: 10px;
+    -fx-alignment: center;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 8, 0, 0, 3);
+    -fx-cursor: hand;
+    -fx-pref-width: 250px;
+}
+.book-card:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 12, 0, 0, 5);
+}
+.book-title {
+    -fx-text-fill: -color-text-main;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-wrap-text: true;
+    -fx-text-alignment: center;
+    -fx-max-width: 120px;
+}
+.book-points {
+    -fx-text-fill: -color-primary;
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+}
+.details-button {
+    -fx-background-color: -color-primary;
+    -fx-text-fill: #FFFFFF;
+    -fx-background-radius: 5px;
+    -fx-font-weight: 500;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+}
+.details-button:hover {
+    -fx-background-color: -color-primary-dark;
+}
+
+/* Scroll Bar Hiding */
+.scroll-bar:vertical, .scroll-bar:horizontal {
+    -fx-opacity: 0;
+}
+
+/* Tabs */
+.main-tab-pane {
+    -fx-background-color: -color-background;
+}
+.main-tab-pane .tab-header-area {
+    -fx-background-color: -color-primary;
+    -fx-padding: 0;
+    -fx-border-width: 0;
+}
+.main-tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-pref-height: 50px;
+    -fx-padding: 0 30px;
+}
+.main-tab-pane .tab .tab-label {
+    -fx-text-fill: #B8C5F2;
+    -fx-font-family: 'Poppins', sans-serif;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+.main-tab-pane .tab:selected {
+    -fx-background-color: #FFFFFF;
+}
+.main-tab-pane .tab:selected .tab-label {
+    -fx-text-fill: -color-primary;
+}
+.main-tab-pane .tab:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+}
+.main-tab-pane .tab:hover .tab-label {
+    -fx-text-fill: #FFFFFF;
+}
+
+/* Nav Tab Buttons */
+.nav-tab-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-text-fill: #B8C5F2;
+    -fx-font-family: 'Poppins', sans-serif;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-cursor: hand;
+    -fx-padding: 8px 20px;
+    -fx-background-insets: 0;
+}
+.nav-tab-button:selected {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: -color-primary;
+}
+.nav-tab-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+}
+.nav-tab-button:hover:selected {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10px;
+}
+
+/* Search Form */
+.search-form-container {
+    -fx-padding: 15px;
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 5, 0, 0, 2);
+}
+.filter-combo-box {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CCCCCC;
+    -fx-border-radius: 8px;
+    -fx-font-size: 14px;
+}
+
+/* === DETAIL DIALOG === */
+.detail-dialog-container-modern {
+    -fx-background-color: #F4F7F6;
+    -fx-background-radius: 15px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 15, 0, 0, 4);
+}
+.detail-image-container {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10px;
+    -fx-padding: 15px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 5, 0, 0, 2);
+}
+.detail-title-label {
+    -fx-font-size: 24px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -color-text-main;
+}
+.detail-info-label {
+    -fx-text-fill: -color-text-sub;
+    -fx-font-size: 14px;
+}
+.detail-info-value {
+    -fx-text-fill: -color-text-main;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+}
+.detail-description-text {
+    -fx-text-fill: #666666;
+    -fx-font-size: 13px;
+}
+.detail-status-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-padding: 5px 12px;
+    -fx-background-radius: 20px;
+    -fx-background-color: #28a745;
+}
+.detail-status-label.unavailable {
+    -fx-background-color: #dc3545;
+}
+.detail-status-label .text {
+    -fx-text-fill: #FFFFFF;
+}
+.description-scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: #E9ECEF;
+    -fx-border-radius: 5px;
+}
+.description-scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+/* === PROFILE PAGE === */
+.profile-content-wrapper {
+    -fx-background-color: -color-background;
+    -fx-padding: 40.0;
+}
+.profile-main-content {
+    -fx-background-color: -color-background;
+    -fx-alignment: center;
+}
+.profile-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 15.0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0.5, 0, 4);
+    -fx-padding: 30px;
+    -fx-alignment: center;
+    -fx-spacing: 20px;
+}
+.profile-avatar {
+    -fx-background-color: #B19CD9;
+    -fx-text-fill: #2C3E50;
+    -fx-background-radius: 50%;
+    -fx-pref-width: 100px;
+    -fx-pref-height: 100px;
+    -fx-alignment: center;
+    -fx-font-size: 48px;
+    -fx-font-weight: bold;
+}
+.profile-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2C3E50;
+}
+.profile-card > .grid-pane {
+    -fx-hgap: 15px;
+    -fx-vgap: 15px;
+    -fx-alignment: center;
+}
+.profile-info-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #7F8C8D;
+}
+.profile-info-value {
+    -fx-font-size: 16px;
+    -fx-text-fill: #2C3E50;
+}
+.profile-action-button {
+    -fx-background-color: transparent;
+    -fx-border-color: -color-primary;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1.5px;
+    -fx-text-fill: -color-primary;
+    -fx-font-weight: 600;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-background-insets: 0;
+    -fx-padding: 10px 20px;
+}
+.profile-action-button:hover {
+    -fx-background-color: #f0f2ff;
+}
+
+/* === ADMIN DASHBOARD === */
+.pagination-link {
+    -fx-text-fill: -color-primary;
+    -fx-cursor: hand;
+    -fx-underline: true;
+    -fx-font-size: 14px;
+}
+.pagination-link:hover {
+    -fx-text-fill: -color-primary-dark;
+}
+.pagination-link-disabled {
+    -fx-text-fill: #AAAAAA;
+    -fx-cursor: default;
+}
+.pagination-info {
+    -fx-text-fill: -color-text-sub;
+    -fx-font-size: 14px;
+}
+.search-container {
+    -fx-alignment: center;
+}
+.admin-table .column-header-background {
+    -fx-background-color: #F0F0F0;
+    -fx-background-insets: 0 0 1 0 0;
+}
+.admin-table .column-header .label {
+    -fx-text-fill: -color-text-main;
+    -fx-font-weight: 600;
+    -fx-padding: 8px;
+}
+.table-column-center .table-cell {
+    -fx-alignment: center;
+}
+.action-link {
+    -fx-text-fill: #007BFF;
+    -fx-cursor: hand;
+    -fx-underline: false;
+    -fx-background-color: transparent;
+    -fx-padding: 2px 4px;
+    -fx-border-radius: 3px;
+}
+.action-link:hover {
+    -fx-background-color: #E3F2FD;
+}
+.table-cell .status-label {
+    -fx-padding: 4px 8px;
+    -fx-background-radius: 12px;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-text-fill: white;
+}
+.status-dipinjam {
+    -fx-background-color: #28a745;
+}
+.status-tersedia {
+    -fx-background-color: #17a2b8;
+}
+.status-menunggu {
+    -fx-background-color: #ffc107;
+}
+
+/* === METRIC CARDS === */
+.metric-card {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-padding: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0, 0, 2);
+    -fx-cursor: hand;
+}
+.metric-card:hover {
+    -fx-border-color: #bdc3c7;
+}
+.metric-icon {
+    -fx-font-size: 36px;
+}
+.metric-number {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3498db;
+}
+.metric-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #7f8c8d;
+}
+
+/* === AKTIVITAS BUKU === */
+.aktivitas-buku-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #CCCCCC;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 10;
+    -fx-alignment: center;
+    -fx-spacing: 5;
+    -fx-cursor: hand;
+}
+.aktivitas-buku-card .label {
+    -fx-text-alignment: center;
+    -fx-wrap-text: true;
+}
+.aktivitas-buku-card .card-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+.aktivitas-buku-card .card-subtitle {
+    -fx-font-size: 11px;
+    -fx-text-fill: #666;
+}
+.button-small-approve, .button-small-reject {
+    -fx-font-size: 10px;
+    -fx-padding: 2 8 2 8;
+}
+
+
+/* =================================================================
+   GAYA KHUSUS HALAMAN LOGIN (The Split Card)
+   ================================================================= */
+
+/* Container Utama Login (Sama seperti Welcome, tapi khusus Login) */
+.login-card {
+    -fx-background-color: -color-card;
+    -fx-background-radius: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 20, 0, 0, 10);
+    -fx-padding: 0; /* Padding 0 karena kita mau split layout menempel ke pinggir */
+}
+
+/* Sisi Kiri (Sidebar Biru) */
+.login-sidebar {
+    -fx-background-color: -color-primary;
+    /* Melengkungkan sudut kiri-atas dan kiri-bawah saja */
+    -fx-background-radius: 20 0 0 20;
+    -fx-alignment: CENTER;
+    -fx-padding: 30;
+}
+
+/* Sisi Kanan (Form Container) */
+.login-form-container {
+    -fx-padding: 40 50;
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 20;
+}
+
+/* Teks Header di Form */
+.login-header {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-primary;
+}
+
+.login-subheader {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 14px;
+    -fx-text-fill: -color-text-sub;
+}
+
+/* Label di atas Input Field (Username/Password) */
+.input-label {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -color-text-main;
+    -fx-padding: 0 0 5 0; /* Jarak sedikit ke input field */
+}
+
+/* Hyperlink Lupa Password (Lebih kecil) */
+.forgot-password-link {
+    -fx-font-size: 12px;
+    -fx-text-fill: -color-text-sub;
+    -fx-underline: false;
+}
+.forgot-password-link:hover {
+    -fx-text-fill: -color-primary;
+    -fx-underline: true;
+}
+
+/* Hyperlink Daftar (Lebih menonjol) */
+.register-link {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-primary;
+}
+
+/* =================================================================
+   GAYA KHUSUS HALAMAN REGISTER (Mirrored Layout)
+   ================================================================= */
+
+/* Container Form Register (Sisi Kiri) */
+.register-form-container {
+    -fx-padding: 30 40;
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 10;
+}
+
+/* Sisi Kanan (Sidebar Biru untuk Register) */
+.register-sidebar {
+    -fx-background-color: -color-primary;
+    /* Melengkungkan sudut KANAN-atas dan KANAN-bawah */
+    -fx-background-radius: 0 20 20 0;
+    -fx-alignment: CENTER;
+    -fx-padding: 30;
+}
+
+/* Teks Putih di Sidebar Register */
+.register-sidebar-text {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 14px;
+    -fx-text-fill: rgba(255,255,255,0.9);
+    -fx-text-alignment: CENTER;
+    -fx-wrap-text: true;
+}
+
+/* =================================================================
+   GAYA CUSTOM ALERT DIALOG
+   ================================================================= */
+
+/* Container Utama Alert */
+.alert-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-color: -color-primary; /* Border tipis biru */
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 20, 0, 0, 10);
+    -fx-padding: 30;
+    -fx-alignment: CENTER;
+    -fx-spacing: 15;
+}
+
+/* Judul Alert (Misal: "Berhasil!", "Gagal") */
+.alert-title {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-primary;
+}
+
+/* Pesan Alert Body */
+.alert-message {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 14px;
+    -fx-text-fill: -color-text-sub;
+    -fx-text-alignment: CENTER;
+    -fx-wrap-text: true;
+}
+
+/* Lingkaran Ikon (Background) */
+.alert-icon-container {
+    -fx-background-color: #E8EBF7; /* Biru sangat muda */
+    -fx-background-radius: 50;
+    -fx-min-width: 60;
+    -fx-min-height: 60;
+    -fx-alignment: CENTER;
+}
+
+/* =================================================================
+   MODERN DASHBOARD STYLES (SIDEBAR LAYOUT)
+   ================================================================= */
+
+/* --- 1. SIDEBAR (NAVIGASI KIRI) --- */
+.sidebar {
+    -fx-background-color: -color-primary; /* Biru #2541B2 */
+    -fx-padding: 20 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);
+}
+
+.sidebar-logo-container {
+    -fx-alignment: CENTER;
+    -fx-padding: 0 0 30 0;
+    -fx-border-color: rgba(255,255,255,0.2);
+    -fx-border-width: 0 0 1 0; /* Garis pemisah tipis di bawah logo */
+}
+
+/* Tombol Sidebar */
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: rgba(255,255,255,0.7); /* Putih agak transparan */
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 20;
+    -fx-cursor: hand;
+    -fx-background-radius: 10;
+}
+
+/* Efek Hover Sidebar */
+.nav-button:hover {
+    -fx-background-color: rgba(255,255,255,0.1);
+    -fx-text-fill: white;
+}
+
+/* Tombol Sidebar Aktif (Selected) */
+.nav-button:selected {
+    -fx-background-color: -color-card; /* Putih */
+    -fx-text-fill: -color-primary;     /* Teks jadi Biru */
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+/* Tombol Keluar di Bawah */
+.logout-button-sidebar {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-alignment: CENTER;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+}
+.logout-button-sidebar:hover {
+    -fx-background-color: #ff5252; /* Merah saat hover */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 1);
+}
+
+/* --- 2. TOP BAR (HEADER) --- */
+.dashboard-top-bar {
+    -fx-background-color: -color-card;
+    -fx-padding: 15 30;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 1);
+    -fx-alignment: CENTER_RIGHT;
+}
+
+.user-profile-container {
+    -fx-spacing: 15;
+    -fx-alignment: CENTER_RIGHT;
+}
+
+/* --- 3. STAT CARDS (KARTU POIN) --- */
+.stat-card {
+    -fx-background-color: white;
+    -fx-background-radius: 15;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 15, 0, 0, 5);
+    -fx-padding: 20;
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 15;
+    -fx-min-width: 250;
+}
+
+.stat-icon-box {
+    -fx-background-color: #E8EBF7; /* Background ikon biru muda */
+    -fx-background-radius: 10;
+    -fx-min-width: 50;
+    -fx-min-height: 50;
+    -fx-alignment: CENTER;
+}
+.stat-icon-text {
+    -fx-font-size: 24px; /* Emoji sebagai ikon sementara */
+}
+
+.stat-value {
+    -fx-font-size: 24px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -color-primary;
+}
+.stat-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: -color-text-sub;
+}
+
+/* =================================================================
+   FIX: TRANSPARAN SCROLLPANE (Agar Background Card Menyatu)
+   ================================================================= */
+
+/* 1. Membuat ScrollPane Transparan */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+/* 2. INI KUNCINYA: Membuat area pandang (viewport) juga transparan */
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+/* Opsional: Jika ingin TilePane (kontainer buku) benar-benar transparan juga */
+.book-cards-container {
+   -fx-background-color: transparent;
+}
+
+/* =================================================================
+   GAYA POP-UP DETAIL BUKU (REFINED)
+   ================================================================= */
+
+/* Container Utama */
+.detail-dialog-container-modern {
+    -fx-background-color: -color-card;
+    -fx-background-radius: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 20, 0, 0, 5);
+
+    -fx-border-color: #e0e0e0; /* Warna abu-abu muda yang halus */
+    -fx-border-width: 1px;     /* Ketebalan garis */
+    -fx-border-radius: 20;     /* Melengkungkan sudut border agar sama dengan background */
+}
+
+/* Judul Buku Besar */
+.detail-title-label {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 26px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -color-primary;
+}
+
+/* Sub-Judul (Penulis) */
+.detail-author-label {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 14px;
+    -fx-text-fill: -color-text-sub;
+    -fx-font-weight: 500;
+}
+
+/* Badge Harga Poin (Highlight) */
+.detail-point-badge {
+    -fx-background-color: #FFF3E0; /* Background Oranye Muda */
+    -fx-background-radius: 8;
+    -fx-border-color: #FFB74D;
+    -fx-border-radius: 8;
+    -fx-padding: 5 12;
+}
+.detail-point-text {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #F57C00; /* Teks Oranye */
+}
+
+/* Badge Status (Hijau jika tersedia) */
+.detail-status-pill {
+    -fx-background-color: #E8F5E9; /* Background Hijau Muda */
+    -fx-background-radius: 20;     /* Bulat sempurna */
+    -fx-padding: 4 12;
+}
+.detail-status-text {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2E7D32; /* Teks Hijau Tua */
+}
+
+/* Deskripsi */
+.detail-description-text {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 13px;
+    -fx-text-fill: #555555;
+    -fx-line-spacing: 4;
+}
+
+/* Info Pemilik (Kecil di bawah) */
+.detail-owner-info {
+    -fx-font-size: 12px;
+    -fx-text-fill: #999;
+    -fx-font-style: italic;
+}
+
+/* =================================================================
+   GAYA POP-UP KONFIRMASI PEMINJAMAN
+   ================================================================= */
+
+/* Kartu Utama Pop-up */
+.confirmation-card {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-border-color: #e0e0e0; /* Garis tepi halus */
+    -fx-border-radius: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 20, 0, 0, 5);
+    -fx-padding: 30;
+}
+
+/* Kotak Ringkasan Buku (Abu-abu muda) */
+.summary-box {
+    -fx-background-color: #F8F9FA;
+    -fx-background-radius: 12;
+    -fx-border-color: #EEEEEE;
+    -fx-border-radius: 12;
+    -fx-padding: 15;
+}
+
+/* Judul Buku di dalam ringkasan */
+.summary-book-title {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-primary;
+}
+
+/* TextArea Pesan yang lebih cantik */
+.input-text-area {
+    -fx-background-color: white;
+    -fx-border-color: #DDDDDD;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 5;
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 13px;
+    -fx-text-fill: #333;
+}
+.input-text-area:focused {
+    -fx-border-color: -color-primary; /* Biru saat diketik */
+    -fx-background-color: white;
+}
+
+/* Tombol Batal (Secondary) */
+.secondary-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #757575;
+    -fx-font-family: 'Poppins';
+    -fx-font-weight: bold;
+    -fx-border-color: #DDDDDD;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.secondary-button:hover {
+    -fx-background-color: #F5F5F5;
+    -fx-text-fill: #333;
+}
+
+/* =================================================================
+   GAYA POP-UP DETAIL PERMINTAAN (OWNER SIDE)
+   ================================================================= */
+
+/* Kotak Profil Peminjam */
+.profile-info-box {
+    -fx-background-color: #F0F4FF; /* Biru sangat muda */
+    -fx-background-radius: 12;
+    -fx-padding: 15;
+    -fx-border-color: #E0E7FF;
+    -fx-border-radius: 12;
+}
+
+/* Judul Buku Besar */
+.request-book-title {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 20px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -color-primary;
+}
+
+/* Tombol Setujui (Hijau Modern) */
+.button-approve {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: white;
+    -fx-font-family: 'Poppins';
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(76, 175, 80, 0.3), 10, 0, 0, 2);
+}
+.button-approve:hover {
+    -fx-background-color: #43A047;
+}
+
+/* Tombol Tolak (Merah Soft / Outline) */
+.button-reject {
+    -fx-background-color: white;
+    -fx-text-fill: #E53935;
+    -fx-font-family: 'Poppins';
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-border-color: #E53935;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+}
+.button-reject:hover {
+    -fx-background-color: #FFEBEE; /* Merah sangat muda saat hover */
+}
+
+/* Area Pesan (Read Only) */
+.message-display-area {
+    -fx-background-color: #FAFAFA;
+    -fx-text-fill: #555;
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 13px;
+    -fx-background-radius: 10;
+    -fx-border-color: #EEEEEE;
+    -fx-border-radius: 10;
+    -fx-padding: 5;
+}
+
+/* Tombol Close (X) di Pojok Kanan Atas */
+.button-close-icon {
+    -fx-background-color: transparent; /* Latar transparan */
+    -fx-text-fill: #999999;           /* Warna ikon abu-abu */
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 5 10;
+}
+
+.button-close-icon:hover {
+    -fx-background-color: #FFEBEE;    /* Latar merah muda sangat tipis */
+    -fx-text-fill: #E53935;           /* Ikon berubah merah */
+    -fx-background-radius: 5;
+}
+
+/* =================================================================
+   MODERN TABLE VIEW (CLEAN STYLE)
+   ================================================================= */
+.modern-table {
+    -fx-background-color: transparent;
+    -fx-base: white;
+    -fx-control-inner-background: white;
+    -fx-table-cell-border-color: transparent;
+    -fx-table-header-border-color: transparent;
+    -fx-padding: 10;
+}
+
+/* Header Tabel */
+.modern-table .column-header-background {
+    -fx-background-color: #F8F9FA;
+    -fx-background-radius: 10 10 0 0;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: #EEEEEE;
+}
+
+.modern-table .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 45px; /* Tinggi Header */
+    -fx-border-width: 0;
+}
+
+.modern-table .column-header .label {
+    -fx-font-family: 'Poppins';
+    -fx-font-weight: bold;
+    -fx-text-fill: #555555;
+    -fx-alignment: CENTER-LEFT;
+}
+
+/* Baris & Sel */
+.modern-table .table-row-cell {
+    -fx-background-color: white;
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: #F5F5F5; /* Garis pemisah antar baris sangat tipis */
+    -fx-cell-size: 50px; /* Tinggi Baris */
+}
+
+.modern-table .table-row-cell:odd {
+    -fx-background-color: #FAFCFF; /* Warna selang-seling sangat tipis */
+}
+
+.modern-table .table-row-cell:hover {
+    -fx-background-color: #F0F4FF; /* Highlight saat mouse lewat */
+    -fx-cursor: hand;
+}
+
+.modern-table .table-cell {
+    -fx-border-color: transparent;
+    -fx-padding: 0 10 0 10;
+    -fx-font-family: 'Poppins';
+    -fx-text-fill: #333;
+    -fx-alignment: CENTER-LEFT;
+}
+
+/* Hilangkan Scrollbar yang jelek (Opsional, membuatnya lebih tipis) */
+.modern-table .scroll-bar:vertical,
+.modern-table .scroll-bar:vertical .track,
+.modern-table .scroll-bar:vertical .track-background,
+.modern-table .scroll-bar:horizontal,
+.modern-table .scroll-bar:horizontal .track,
+.modern-table .scroll-bar:horizontal .track-background {
+    -fx-background-color: transparent;
+}
+.modern-table .scroll-bar:vertical .thumb,
+.modern-table .scroll-bar:horizontal .thumb {
+    -fx-background-color: #DDDDDD;
+    -fx-background-radius: 5;
+}
+
+/* =================================================================
+   STATUS BADGES (STIKER WARNA)
+   ================================================================= */
+.status-badge {
+    -fx-padding: 5 12;
+    -fx-background-radius: 15;
+    -fx-font-family: 'Poppins';
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+}
+
+/* Badge Hijau (Selesai/Tersedia) */
+.status-success {
+    -fx-background-color: #E8F5E9;
+    -fx-text-fill: #2E7D32;
+    -fx-border-color: #A5D6A7;
+    -fx-border-radius: 15;
+}
+
+/* Badge Kuning/Oranye (Menunggu) */
+.status-warning {
+    -fx-background-color: #FFF3E0;
+    -fx-text-fill: #E65100;
+    -fx-border-color: #FFCC80;
+    -fx-border-radius: 15;
+}
+
+/* Badge Biru (Dipinjam) */
+.status-info {
+    -fx-background-color: #E3F2FD;
+    -fx-text-fill: #1565C0;
+    -fx-border-color: #90CAF9;
+    -fx-border-radius: 15;
+}
+
+/* Badge Merah/Abu (Ditolak) */
+.status-danger {
+    -fx-background-color: #FFEBEE;
+    -fx-text-fill: #C62828;
+    -fx-border-color: #EF9A9A;
+    -fx-border-radius: 15;
+}
+
+/* =================================================================
+   MODERN ACTIVITY CARDS (KANBAN STYLE)
+   ================================================================= */
+
+/* Container Kartu */
+.activity-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.08), 10, 0, 0, 3);
+    -fx-padding: 15;
+    -fx-spacing: 8;
+    -fx-cursor: hand;
+    -fx-min-width: 200px;
+}
+.activity-card:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.15), 12, 0, 0, 4);
+    -fx-translate-y: -2; /* Efek naik sedikit saat di-hover */
+}
+
+/* Judul Buku di Kartu */
+.card-title {
+    -fx-font-family: 'Poppins';
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: #333333;
+}
+
+/* Sub-judul (Penulis/Peminjam) */
+.card-subtitle {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 11px;
+    -fx-text-fill: #888888;
+}
+
+/* Tombol Kecil di dalam Kartu (Edit/Hapus) */
+.card-action-button {
+    -fx-background-radius: 8;
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 10;
+    -fx-cursor: hand;
+}
+.card-btn-edit {
+    -fx-background-color: #E3F2FD;
+    -fx-text-fill: #1565C0;
+}
+.card-btn-delete {
+    -fx-background-color: #FFEBEE;
+    -fx-text-fill: #C62828;
+}
+
+/* =================================================================
+   PROFILE VIEW STYLES
+   ================================================================= */
+
+/* Lingkaran Avatar Besar */
+.avatar-large {
+    -fx-background-color: #E3F2FD; /* Biru Muda Background */
+    -fx-text-fill: #1565C0;        /* Biru Tua Teks */
+    -fx-font-family: 'Poppins';
+    -fx-font-weight: bold;
+    -fx-font-size: 40px;
+    -fx-alignment: CENTER;
+    -fx-background-radius: 60;     /* Membuat lingkaran sempurna */
+    -fx-min-width: 120px;
+    -fx-min-height: 120px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 2);
+}
+
+/* Label Kecil (cth: "Nama Lengkap") - DIPERBESAR */
+.profile-label {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 14px; /* Naik dari 11px */
+    -fx-text-fill: #888888;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 5 0; /* Jarak sedikit diperlebar */
+}
+
+/* Teks Data (cth: "Tahubulat") - DIPERBESAR */
+.profile-value {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 16px; /* Naik dari 14px */
+    -fx-text-fill: #333333;
+    -fx-background-color: #FAFAFA;
+    -fx-background-radius: 10;
+    -fx-padding: 12 15; /* Padding diperbesar agar kotak lebih lega */
+    -fx-border-color: #EEEEEE;
+    -fx-border-radius: 10;
+}
+
+/* Container baris data */
+.profile-row {
+    -fx-padding: 5 0;
+}
+
+/* =================================================================
+   ADMIN DASHBOARD STYLES
+   ================================================================= */
+
+/* Sidebar Admin Container */
+.admin-sidebar {
+    -fx-background-color: #1565C0; /* Biru Utama */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 10, 0, 0, 0);
+}
+
+/* Judul/Logo di Sidebar */
+.admin-logo-label {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-padding: 0 0 30 0;
+    -fx-alignment: CENTER;
+}
+
+/* Tombol Menu di Sidebar */
+.admin-nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12 20;
+    -fx-cursor: hand;
+    -fx-background-radius: 0 30 30 0; /* Sudut bulat hanya di kanan */
+    -fx-margin: 0 10 0 0;
+}
+
+.admin-nav-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+}
+
+.admin-nav-button:focused, .admin-nav-button:pressed {
+    -fx-background-color: white;
+    -fx-text-fill: #1565C0; /* Teks jadi biru saat aktif */
+    -fx-font-weight: bold;
+}
+
+/* Tombol Logout Spesial */
+.admin-logout-button {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-text-fill: #FFEBEE;
+    -fx-font-family: 'Poppins';
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.admin-logout-button:hover {
+    -fx-background-color: #D32F2F; /* Merah saat hover */
+    -fx-text-fill: white;
+}
+
+/* =================================================================
+   CARD STYLES (Admin & User) - Diperhalus
+   ================================================================= */
+.card, .confirmation-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    /* Shadow lebih lembut dan menyebar */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 20, 0, 0, 4);
+}
+
+/* =================================================================
+   MODERN TABLE STYLES (REVISED)
+   ================================================================= */
+.modern-table {
+    -fx-background-color: transparent;
+    /* Menghilangkan border luar dan vertikal */
+    -fx-table-cell-border-color: transparent;
+    -fx-padding: 10; /* Memberi jarak antara tabel dan containernya */
+}
+
+/* Header Kolom */
+.modern-table .column-header-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #E0E0E0 transparent;
+    -fx-border-width: 0 0 2 0; /* Garis bawah header sedikit lebih tebal */
+}
+
+.modern-table .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 45px; /* Tinggi header */
+    -fx-padding: 0 10 0 10;
+}
+
+.modern-table .column-header .label {
+    -fx-text-fill: #7F8C8D; /* Abu yang lebih elegan */
+    -fx-font-weight: bold;
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 11px;
+    -fx-text-transform: uppercase; /* Huruf kapital agar terlihat profesional */
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* Sel Data */
+.modern-table .table-row-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #F4F6F8 transparent; /* Garis pemisah sangat halus */
+}
+
+.modern-table .table-cell {
+    -fx-padding: 12 10; /* Padding vertikal ditambah agar lega */
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 13px;
+    -fx-text-fill: #2C3E50;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* Hover & Selection Rows */
+.modern-table .table-row-cell:hover {
+    -fx-background-color: #F4F9FF; /* Biru sangat muda saat hover */
+}
+.modern-table .table-row-cell:selected {
+    -fx-background-color: #E3F2FD;
+    -fx-table-cell-border-color: transparent;
+}
+
+/* Tombol Aksi di Tabel */
+.button-danger {
+    -fx-background-color: white;
+    -fx-text-fill: #E74C3C;
+    -fx-background-radius: 6;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-border-color: #E74C3C;
+    -fx-border-radius: 6;
+    -fx-padding: 6 12;
+    /* Memberi jarak agar tombol tidak nempel garis sel */
+    -fx-margin: 4 0;
+}
+.button-danger:hover {
+    -fx-background-color: #E74C3C;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(three-pass-box, rgba(231, 76, 60, 0.3), 5, 0, 0, 2);
+}
+.primary-button-table { /* Untuk tombol "Aktifkan" */
+    -fx-background-color: white;
+    -fx-text-fill: #1565C0;
+    -fx-background-radius: 6;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-border-color: #1565C0;
+    -fx-border-radius: 6;
+    -fx-padding: 6 12;
+    -fx-margin: 4 0;
+}
+.primary-button-table:hover {
+    -fx-background-color: #1565C0;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(three-pass-box, rgba(21, 101, 192, 0.3), 5, 0, 0, 2);
+}
+
+/* Search Field Modern */
+.search-field-container {
+    -fx-background-color: #F4F6F8;
+    -fx-background-radius: 8;
+    -fx-padding: 5 15;
+    -fx-border-color: #E0E0E0;
+    -fx-border-radius: 8;
+}
+.search-field-input {
+    -fx-background-color: transparent;
+    -fx-prompt-text-fill: #95A5A6;
+    -fx-font-size: 13px;
+}
+.search-field-container:focused-within {
+    -fx-border-color: #1565C0;
+    -fx-background-color: white;
+}
+
+.button-danger {
+    -fx-background-color: #E74C3C;
+    -fx-text-fill: white;
+    -fx-font-family: 'Poppins';
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+.button-danger:hover {
+    -fx-background-color: #C0392B;
+    -fx-effect: dropshadow(three-pass-box, rgba(231, 76, 60, 0.4), 10, 0, 0, 0);
+}
+
+.search-field-container {
+    -fx-background-color: #F4F6F8;
+    -fx-background-radius: 20;
+    -fx-padding: 5 15;
+    -fx-border-color: #E0E0E0;
+    -fx-border-radius: 20;
+}
+.search-field-input {
+    -fx-background-color: transparent;
+    -fx-prompt-text-fill: #95A5A6;
     -fx-font-family: 'Poppins';
 }
 
-.text-poppins-bold {
-    -fx-font-family: 'Poppins Bold';
+/* Container kartu statistik */
+.stats-container {
+    -fx-padding: 10 0 20 0;
+}
+
+/* Card Metrik Modern */
+.metric-card {
+    -fx-background-color: white;
+    -fx-background-radius: 15;
+    -fx-min-width: 180;
+    -fx-min-height: 140;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 15, 0, 0, 5);
+    -fx-border-color: #F0F0F0;
+    -fx-border-radius: 15;
+    -fx-transition: 0.3s;
+}
+
+.metric-card:hover {
+    -fx-translate-y: -5;
+    -fx-border-color: #1565C0;
+}
+
+.metric-icon {
+    -fx-font-size: 28px;
+    -fx-padding: 0 0 10 0;
+}
+
+.metric-number {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1565C0;
+}
+
+.metric-label {
+    -fx-font-family: 'Poppins';
+    -fx-font-size: 12px;
+    -fx-text-fill: #7F8C8D;
+    -fx-font-weight: bold;
+}
+
+/* =================================================================
+   REDESIGN: LAPORAN & STATISTIK (CLEAN VERSION)
+   ================================================================= */
+
+/* Container utama laporan menggunakan background lebih terang dari global */
+.laporan-main-container {
+    -fx-background-color: #F8F9FC; /* Ganti dari #D9D9D9 agar bersih */
+}
+
+.dashboard-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -color-primary;
+}
+
+.dashboard-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: -color-text-sub;
+}
+
+/* Kartu Statistik Modern */
+.stat-card-modern {
+    -fx-background-color: white;
+    -fx-background-radius: 16px;
+    -fx-padding: 20px;
+    -fx-min-width: 240px;
+    -fx-pref-width: 240px;
+    /* Bayangan sangat tipis agar tidak terlihat kotor */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 15, 0, 0, 5);
+}
+
+.stat-card-modern:hover {
+    -fx-translate-y: -4;
+    -fx-effect: dropshadow(three-pass-box, rgba(37, 65, 178, 0.1), 20, 0, 0, 8);
+}
+
+/* Icon Wrapper (Lingkaran dibelakang Emoji) */
+.stat-icon-wrapper {
+    -fx-min-width: 50px;
+    -fx-min-height: 50px;
+    -fx-background-radius: 12px;
+    -fx-alignment: CENTER;
+}
+
+.stat-icon-emoji {
+    -fx-font-size: 22px;
+}
+
+/* Variasi Warna Icon */
+.icon-blue   { -fx-background-color: #E8EBF7; }
+.icon-orange { -fx-background-color: #FFF4E5; }
+.icon-indigo { -fx-background-color: #EEF0FF; }
+.icon-green  { -fx-background-color: #E7F7EF; }
+.icon-red    { -fx-background-color: #FFEFEF; }
+
+/* Teks di dalam Kartu */
+.stat-label-modern {
+    -fx-font-size: 11px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #A3AED0; /* Warna abu-abu pudar modern */
+}
+
+.stat-value-modern {
+    -fx-font-size: 26px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #2B3674; /* Navy gelap untuk angka */
+}
+
+/* Update Metric Card agar lebih clean */
+.metric-card {
+    -fx-background-color: white; /* Wajib Putih */
+    -fx-background-radius: 12;
+    -fx-min-width: 180;
+    -fx-min-height: 150;
+    -fx-padding: 20;
+    /* Bayangan lembut agar kartu terlihat melayang */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 4);
+    -fx-border-color: transparent;
+}
+
+.metric-card:hover {
+    -fx-translate-y: -3;
+    /* Efek glow biru tipis saat di-hover */
+    -fx-effect: dropshadow(three-pass-box, rgba(21, 101, 192, 0.15), 15, 0, 0, 5);
 }

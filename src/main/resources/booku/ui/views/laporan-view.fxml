@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="25.0" style="-fx-background-color: transparent;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="booku.ui.controller.LaporanController">
+    <stylesheets>
+        <URL value="@/booku/ui/styles.css" />
+    </stylesheets>
+
+    <padding>
+        <Insets bottom="30.0" left="40.0" right="40.0" top="20.0" />
+    </padding>
+
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <VBox>
+                    <Label text="Ringkasan Performa Sistem" style="-fx-font-family: 'Poppins'; -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2C3E50;" />
+                    <Label text="Data statistik real-time ekosistem Book-U" style="-fx-font-family: 'Poppins'; -fx-font-size: 13px; -fx-text-fill: #7F8C8D;" />
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button onAction="#handleRefreshAction" styleClass="primary-button" text="🔄 Refresh Data" style="-fx-padding: 8 20;"/>
+            </children>
+        </HBox>
+
+        <FlowPane hgap="25.0" vgap="25.0" styleClass="stats-container" style="-fx-background-color: transparent;">
+            <children>
+                <VBox alignment="CENTER" styleClass="metric-card">
+                    <Label styleClass="metric-icon" text="👥" />
+                    <Label fx:id="totalUsersLabel" styleClass="metric-number" text="0" />
+                    <Label styleClass="metric-label" text="TOTAL PENGGUNA" />
+                </VBox>
+
+                <VBox alignment="CENTER" styleClass="metric-card">
+                    <Label styleClass="metric-icon" text="📚" />
+                    <Label fx:id="totalBooksLabel" styleClass="metric-number" text="0" />
+                    <Label styleClass="metric-label" text="TOTAL KOLEKSI" />
+                </VBox>
+
+                <VBox alignment="CENTER" styleClass="metric-card">
+                    <Label styleClass="metric-icon" text="🔄" />
+                    <Label fx:id="activeTransactionsLabel" styleClass="metric-number" text="0" />
+                    <Label styleClass="metric-label" text="TRANSAKSI AKTIF" />
+                </VBox>
+
+                <VBox alignment="CENTER" styleClass="metric-card">
+                    <Label styleClass="metric-icon" text="✅" />
+                    <Label fx:id="availableBooksLabel" styleClass="metric-number" text="0" />
+                    <Label styleClass="metric-label" text="BUKU TERSEDIA" />
+                </VBox>
+
+                <VBox alignment="CENTER" styleClass="metric-card">
+                    <Label styleClass="metric-icon" text="🆕" />
+                    <Label fx:id="newUsersLabel" styleClass="metric-number" text="0" />
+                    <Label styleClass="metric-label" text="MEMBER BARU" />
+                </VBox>
+            </children>
+        </FlowPane>
+    </children>
+</VBox>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox alignment="CENTER" prefHeight="500.0" prefWidth="750.0" spacing="30.0" styleClass="detail-dialog-container-modern" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="booku.ui.controller.DetailBukuController">
+    <stylesheets>
+        <URL value="@/booku/ui/styles.css" />
+    </stylesheets>
+    <padding>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+    </padding>
+    <children>
+
+        <VBox alignment="TOP_CENTER" spacing="15.0">
+            <children>
+                <VBox alignment="CENTER" style="-fx-background-color: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 2); -fx-background-radius: 10; -fx-padding: 10;">
+                    <children>
+                        <ImageView fx:id="detailBookCover" fitHeight="320.0" fitWidth="220.0" pickOnBounds="true" preserveRatio="true" />
+                    </children>
+                </VBox>
+
+                <HBox alignment="CENTER" styleClass="detail-status-pill">
+                    <children>
+                        <Label text="●  " style="-fx-font-size: 10px; -fx-text-fill: #2E7D32;" />
+                        <Label fx:id="detailBookStatus" styleClass="detail-status-text" text="Tersedia" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+
+        <VBox prefWidth="400.0" spacing="10.0" HBox.hgrow="ALWAYS">
+            <children>
+                <VBox spacing="2.0">
+                    <children>
+                        <Label fx:id="detailBookTitle" styleClass="detail-title-label" text="Dune: Messiah" wrapText="true" />
+                        <HBox spacing="5.0" alignment="CENTER_LEFT">
+                            <Label text="Ditulis oleh" textFill="#999" style="-fx-font-size: 12px;" />
+                            <Label fx:id="detailBookAuthor" styleClass="detail-author-label" text="Frank Herbert" />
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <HBox alignment="CENTER" spacing="8.0" styleClass="detail-point-badge">
+                            <children>
+                                <Label text="💎" style="-fx-font-size: 16px;" />
+                                <Label fx:id="detailBookPoints" styleClass="detail-point-text" text="25 Poin / Minggu" />
+                            </children>
+                        </HBox>
+                    </children>
+                    <VBox.margin>
+                        <Insets top="5.0" bottom="5.0" />
+                    </VBox.margin>
+                </HBox>
+
+                <Separator />
+
+                <Label text="Sinopsis Buku" style="-fx-font-weight: bold; -fx-text-fill: #333;" />
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS">
+                    <content>
+                        <Label fx:id="detailBookDescription" styleClass="detail-description-text" text="Buku ini menceritakan tentang..." wrapText="true" />
+                    </content>
+                </ScrollPane>
+
+                <HBox alignment="CENTER_LEFT" spacing="5.0">
+                    <children>
+                        <Label text="Dimiliki oleh:" styleClass="detail-owner-info" />
+                        <Label fx:id="detailBookOwner" text="\@tahubulat" styleClass="detail-owner-info" style="-fx-font-weight: bold; -fx-text-fill: #555;" />
+                    </children>
+                    <VBox.margin>
+                        <Insets top="5.0" />
+                    </VBox.margin>
+                </HBox>
+
+                <HBox alignment="CENTER_RIGHT" spacing="15.0">
+                    <children>
+                        <Button text="Tutup" onAction="#handleCloseButtonAction" style="-fx-background-color: transparent; -fx-text-fill: #888; -fx-cursor: hand;" />
+
+                        <Button fx:id="requestLoanButton" mnemonicParsing="false" onAction="#handleRequestLoanAction" styleClass="primary-button" text="Ajukan Pinjaman" prefHeight="45.0" prefWidth="200.0" />
+                    </children>
+                    <VBox.margin>
+                        <Insets top="10.0" />
+                    </VBox.margin>
+                </HBox>
+
+            </children>
+        </VBox>
+    </children>
+</HBox>

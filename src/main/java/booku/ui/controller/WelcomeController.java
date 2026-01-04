@@ -1,5 +1,6 @@
 package booku.ui.controller;
 
+import booku.util.NavigationHelper;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -10,48 +11,57 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 
-import javax.imageio.IIOException;
 import java.io.IOException;
 
 public class WelcomeController {
 
-    @FXML
-    private Button loginButton;
+    @FXML private Button loginButton;
+    @FXML private Button registerButton;
+    @FXML private Button guestButton;
 
-    @FXML
-    private Button registerButton;
-
-    @FXML
-    private Button guestButton;
-
-//    method ketika user menekan tombol masuk
+    // Method ketika user menekan tombol masuk (Sudah pakai Helper -> Aman)
     @FXML
     protected void handleLoginButtonAction(ActionEvent event) {
-        switchToView(event, "/booku/ui/views/login-view.fxml", "Book-U - Masuk");
+        NavigationHelper.switchScene(event, "/booku/ui/views/login-view.fxml", "Book-U - Masuk");
     }
 
-//    method ketika user menekan tombol daftar
+    // Method ketika user menekan tombol daftar (Sudah pakai Helper -> Aman)
     @FXML
     protected void handleRegisterButtonAction(ActionEvent event) {
-        switchToView(event, "/booku/ui/views/register-view.fxml", "Book-U - Daftar");
+        NavigationHelper.switchScene(event, "/booku/ui/views/register-view.fxml", "Book-U - Daftar");
     }
 
+    // Method Tamu (Manual karena butuh setGuestMode)
     @FXML
     protected void handleGuestButtonAction(ActionEvent event) {
-        showAlert(Alert.AlertType.INFORMATION, "Mode Tamu", "Anda masuk sebagai Tamu. Fitur melihat-lihat buku ini akan segera hadir! Staytune yaa :)");
-    }
 
-    private void switchToView(ActionEvent event, String fxmlPath, String title) {
         try {
-            Parent root = FXMLLoader.load(getClass().getResource(fxmlPath));
+            // 1. Load FXML Dashboard
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/booku/ui/views/dashboard-view.fxml"));
+            Parent root = loader.load();
+
+            // 2. Set Mode Tamu di Controller
+            DashboardController dashboardController = loader.getController();
+            dashboardController.setGuestMode();
+
+            // 3. Ambil Stage yang sedang aktif
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            Scene scene = new Scene(root);
-            stage.setScene(scene);
-            stage.setTitle(title);
+
+            // 4. Ganti Scene
+            stage.setScene(new Scene(root));
+            stage.setTitle("Book-U - Mode Tamu");
+
+            // 5. --- TRIK RAHASIA AGAR TETAP FULL SCREEN ---
+            // Kita matikan dulu, lalu nyalakan lagi untuk memancing refresh layout
+            stage.setMaximized(false);
+            stage.setMaximized(true);
+            // ---------------------------------------------
+
             stage.show();
+
         } catch (IOException e) {
             e.printStackTrace();
-            showAlert(Alert.AlertType.ERROR, "Error", "Tidak dapat memuat layar Tamu!");
+            showAlert(Alert.AlertType.ERROR, "Error", "Gagal memuat dashboard tamu.");
         }
     }
 
@@ -62,5 +72,4 @@ public class WelcomeController {
         alert.setContentText(message);
         alert.showAndWait();
     }
-
 }

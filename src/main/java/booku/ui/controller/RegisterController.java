@@ -2,46 +2,23 @@ package booku.ui.controller;
 
 import booku.model.Pengguna;
 import booku.service.PenggunaService;
+import booku.util.AlertHelper;
+import booku.util.NavigationHelper; // Import Helper Ajaib Kita
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
-import javafx.stage.Stage;
-
-import java.io.IOException;
+import javafx.scene.control.*;
 
 public class RegisterController {
 
-    @FXML
-    private TextField namaLengkapField;
-
-    @FXML
-    private TextField usernameField;
-
-    @FXML
-    private TextField emailField;
-
-    @FXML
-    private TextField nimField;
-
-    @FXML
-    private PasswordField passwordField;
-
-    @FXML
-    private PasswordField konfirmasiField;
-
-    @FXML
-    private Button registerButton;
-
-    @FXML
-    private Button backButton;
+    @FXML private TextField namaLengkapField;
+    @FXML private TextField usernameField;
+    @FXML private TextField emailField;
+    @FXML private TextField nimField;
+    @FXML private PasswordField passwordField;
+    @FXML private PasswordField konfirmasiField;
+    @FXML private Button registerButton;
+    @FXML private Hyperlink backButton;
 
     private final PenggunaService penggunaService = new PenggunaService();
 
@@ -54,16 +31,27 @@ public class RegisterController {
         String password = passwordField.getText();
         String konfirmasiPassword = konfirmasiField.getText();
 
+        // VALIDASI 1: Cek Kolom Kosong
         if (nama.isEmpty() || username.isEmpty() || email.isEmpty() || nim.isEmpty() || password.isEmpty()) {
-            showAlert(Alert.AlertType.ERROR, "Registrasi Gagal", "Pastikan semua kolom harus diisi!");
-            return;
-        }
-        if (!password.equals(konfirmasiPassword)) {
-            showAlert(Alert.AlertType.ERROR, "Registrasi Gagal", "Kata Sandi dan Konfirmasi Kata Sandi tidak cocok!");
+            AlertHelper.showAlert("Data Tidak Lengkap", "Pastikan semua kolom telah diisi dengan benar.");
             return;
         }
 
-//        membuat objek pengguna baru
+        // --- PERBAIKAN BUG: CEK PANJANG PASSWORD ---
+        // VALIDASI 2: Cek Minimal 8 Karakter
+        if (password.length() < 8) {
+            AlertHelper.showAlert("Password Terlalu Pendek", "Demi keamanan, kata sandi harus terdiri dari minimal 8 karakter!");
+            return; // Stop proses di sini
+        }
+        // --------------------------------------------
+
+        // VALIDASI 3: Cek Kesamaan Password
+        if (!password.equals(konfirmasiPassword)) {
+            AlertHelper.showAlert("Password Tidak Cocok", "Kata Sandi dan Konfirmasi Kata Sandi harus sama.");
+            return;
+        }
+
+        // PROSES REGISTRASI
         Pengguna penggunaBaru = new Pengguna();
         penggunaBaru.setNamaLengkap(nama);
         penggunaBaru.setEmail(email);
@@ -74,48 +62,19 @@ public class RegisterController {
         boolean isRegistered = penggunaService.register(penggunaBaru, password);
 
         if (isRegistered) {
-            showAlert(Alert.AlertType.INFORMATION, "Registrasi Berhasil", "Akun Anda berhasil dibuat! Silakan login!");
-            switchToLoginView(event);
+            AlertHelper.showAlert("Registrasi Berhasil!", "Akun Anda berhasil dibuat. Silakan login untuk melanjutkan.");
+
+            // --- GANTI KE LOGIN PAKAI HELPER (Full Screen Aman) ---
+            NavigationHelper.switchScene(event, "/booku/ui/views/login-view.fxml", "Book-U - Masuk");
         } else {
-            showAlert(Alert.AlertType.ERROR, "Registrasi Gagal", "Terjadi kesalahan!");
+            AlertHelper.showAlert("Registrasi Gagal", "Terjadi kesalahan saat menyimpan data. Coba gunakan username/email lain.");
         }
     }
 
     @FXML
     protected void handleBackButtonAction(ActionEvent event) {
-        switchToLoginView(event);
+        // --- TOMBOL KEMBALI JUGA PAKAI HELPER ---
+        NavigationHelper.switchScene(event, "/booku/ui/views/login-view.fxml", "Book-U - Masuk");
     }
 
-//    method untuk membersihkan semua input dalam form registrasi
-    private void clearFromFields() {
-        namaLengkapField.clear();
-        usernameField.clear();
-        emailField.clear();
-        nimField.clear();
-        passwordField.clear();
-        konfirmasiField.clear();
-    }
-
-    private void switchToLoginView(ActionEvent event) {
-        try {
-            Parent root = FXMLLoader.load(getClass().getResource("/booku/ui/views/login-view.fxml"));
-
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            Scene scene = new Scene(root);
-            stage.setScene(scene);
-            stage.setTitle("Book-U - Masuk");
-            stage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-            showAlert(Alert.AlertType.ERROR, "Error", "Tidak dapat memuat layar login!");
-        }
-    }
-
-    private void  showAlert(Alert.AlertType alertType, String title, String message) {
-        Alert alert = new Alert(alertType);
-        alert.setTitle(title);
-        alert.setContentText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
-    }
 }

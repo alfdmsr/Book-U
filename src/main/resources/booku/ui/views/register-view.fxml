@@ -1,35 +1,119 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" prefHeight="600.0" prefWidth="450.0" spacing="20" style="-fx-background-color: #f0f0f0;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="booku.ui.controller.RegisterController">
+<StackPane prefHeight="600.0" prefWidth="900.0" styleClass="root-pane" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="booku.ui.controller.RegisterController">
+    <stylesheets>
+        <URL value="@/booku/ui/styles.css" />
+    </stylesheets>
+
     <children>
-        <Label text="Daftar">
-            <font>
-                <Font name="System Bold" size="36.0" />
-            </font>
-        </Label>
-        <VBox alignment="CENTER" prefWidth="350.0" spacing="12" style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 10;">
+        <HBox maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="550.0" prefWidth="850.0" styleClass="login-card">
             <children>
-                <TextField fx:id="namaLengkapField" promptText="Nama Lengkap" />
-                <TextField fx:id="usernameField" promptText="Nama Pengguna" />
-                <TextField fx:id="emailField" promptText="Email" />
-                <TextField fx:id="nimField" promptText="NIM" />
-                <PasswordField fx:id="passwordField" promptText="Kata Sandi" />
-                <PasswordField fx:id="konfirmasiField" promptText="Konfirmasi Kata Sandi" />
-                <Button fx:id="registerButton" mnemonicParsing="false"
-                        onAction="#handleRegisterButtonAction" prefHeight="40.0" prefWidth="300.0" style="-fx-background-color: #007bff; -fx-text-fill: white; -fx-font-weight: bold;" text="Daftar" />
-                <Button fx:id="backButton" mnemonicParsing="false" onAction="#handleBackButtonAction" prefWidth="300.0" style="-fx-background-color: transparent; -fx-text-fill: #007bff; -fx-cursor: hand;" text="&lt; Kembali ke Masuk" underline="true" />
+
+                <VBox alignment="CENTER_LEFT" prefWidth="500.0" styleClass="register-form-container" HBox.hgrow="ALWAYS">
+                    <children>
+
+                        <VBox spacing="5.0">
+                            <children>
+                                <Label styleClass="login-header" text="Buat Akun Baru" />
+                                <Label styleClass="login-subheader" text="Lengkapi data diri untuk bergabung." />
+                            </children>
+                            <VBox.margin>
+                                <Insets bottom="20.0" />
+                            </VBox.margin>
+                        </VBox>
+
+                        <GridPane hgap="20.0" vgap="15.0">
+                            <columnConstraints>
+                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="50.0" />
+                                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" percentWidth="50.0" />
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints vgrow="SOMETIMES" />
+                                <RowConstraints vgrow="SOMETIMES" />
+                                <RowConstraints vgrow="SOMETIMES" />
+                            </rowConstraints>
+
+                            <children>
+                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <Label text="Nama Lengkap" styleClass="input-label" />
+                                    <TextField fx:id="namaLengkapField" promptText="Contoh: Budi Santoso" styleClass="input-field" />
+                                </VBox>
+                                <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <Label text="NIM" styleClass="input-label" />
+                                    <TextField fx:id="nimField" promptText="Nomor Induk Mahasiswa" styleClass="input-field" />
+                                </VBox>
+
+                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                    <Label text="Username" styleClass="input-label" />
+                                    <TextField fx:id="usernameField" promptText="Buat username unik" styleClass="input-field" />
+                                </VBox>
+                                <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                    <Label text="Email Kampus" styleClass="input-label" />
+                                    <TextField fx:id="emailField" promptText="email@student.univ.ac.id" styleClass="input-field" />
+                                </VBox>
+
+                                <VBox spacing="5.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                    <Label text="Kata Sandi" styleClass="input-label" />
+                                    <PasswordField fx:id="passwordField" promptText="Minimal 8 karakter" styleClass="input-field" />
+                                </VBox>
+                                <VBox spacing="5.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                    <Label text="Konfirmasi Sandi" styleClass="input-label" />
+                                    <PasswordField fx:id="konfirmasiField" promptText="Ulangi kata sandi" styleClass="input-field" />
+                                </VBox>
+                            </children>
+                        </GridPane>
+
+                        <VBox spacing="10.0" alignment="CENTER">
+                            <children>
+                                <Button fx:id="registerButton" mnemonicParsing="false" onAction="#handleRegisterButtonAction"
+                                        prefHeight="45.0" prefWidth="450.0" styleClass="primary-button" text="Daftar Sekarang" />
+
+                                <Hyperlink fx:id="backButton" onAction="#handleBackButtonAction"
+                                           styleClass="forgot-password-link" text="Sudah punya akun? Masuk di sini" />
+                            </children>
+                            <VBox.margin>
+                                <Insets top="25.0" />
+                            </VBox.margin>
+                        </VBox>
+
+                    </children>
+                </VBox>
+
+                <VBox alignment="CENTER" prefWidth="350.0" styleClass="register-sidebar">
+                    <children>
+                        <ImageView fitHeight="180.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@/booku/ui/images/logo Book-U app.png" />
+                            </image>
+                        </ImageView>
+
+                        <Label text="Gabung Komunitas" textFill="WHITE" style="-fx-font-size: 24px; -fx-font-weight: bold;">
+                            <VBox.margin>
+                                <Insets top="20.0" />
+                            </VBox.margin>
+                        </Label>
+
+                        <Label styleClass="register-sidebar-text" text="Temukan buku referensi kuliahmu dan bagikan ilmumu kepada teman-teman lain." maxWidth="250" />
+                    </children>
+                </VBox>
+
             </children>
-        </VBox>
+        </HBox>
     </children>
-    <padding>
-        <Insets bottom="20.0 " left="20.0" right="20.0" top="20.0" />
-    </padding>
-</VBox>
+</StackPane>

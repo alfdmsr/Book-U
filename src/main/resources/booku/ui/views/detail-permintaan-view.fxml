@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="TOP_CENTER" prefHeight="500.0" prefWidth="500.0" spacing="15.0" styleClass="confirmation-card" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="booku.ui.controller.DetailPermintaanController">
+    <stylesheets>
+        <URL value="@/booku/ui/styles.css" />
+    </stylesheets>
+
+    <children>
+        <AnchorPane>
+            <children>
+                <VBox alignment="CENTER" spacing="5.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="10.0">
+                    <children>
+                        <Label style="-fx-font-family: 'Poppins'; -fx-font-size: 12px; -fx-text-fill: #888; -fx-font-weight: bold; -fx-text-transform: uppercase;" text="Permintaan Masuk" />
+                        <Label fx:id="judulBukuLabel" styleClass="request-book-title" text="Judul Buku Disini" textAlignment="CENTER" wrapText="true" />
+                    </children>
+                </VBox>
+
+                <Button mnemonicParsing="false" onAction="#handleCloseAction" styleClass="button-close-icon" text="✕" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+            </children>
+        </AnchorPane>
+
+        <Separator />
+
+        <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="profile-info-box">
+            <children>
+                <VBox alignment="CENTER" style="-fx-background-color: #C5CAE9; -fx-background-radius: 50; -fx-min-width: 45; -fx-min-height: 45;">
+                    <children>
+                        <Label style="-fx-font-size: 20px;" text="👤" />
+                    </children>
+                </VBox>
+                <VBox spacing="2.0">
+                    <children>
+                        <Label style="-fx-font-size: 10px; -fx-text-fill: #777;" text="Peminjam" />
+                        <Label fx:id="namaPeminjamLabel" style="-fx-font-family: 'Poppins'; -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #333;" text="Nama Peminjam" />
+                        <HBox alignment="CENTER_LEFT" spacing="5.0">
+                            <Label style="-fx-font-size: 10px;" text="📅" />
+                            <Label fx:id="tanggalAjuanLabel" style="-fx-font-family: 'Poppins'; -fx-font-size: 12px; -fx-text-fill: #666;" text="2024-01-01" />
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+
+        <VBox spacing="8.0" VBox.vgrow="ALWAYS">
+            <children>
+                <Label styleClass="input-label" text="Pesan / Alasan Peminjaman:" />
+                <TextArea fx:id="pesanPeminjamArea" editable="false" prefHeight="100.0" styleClass="message-display-area" wrapText="true" />
+            </children>
+        </VBox>
+
+        <HBox alignment="CENTER" spacing="20.0">
+            <children>
+                <Button fx:id="tolakButton" mnemonicParsing="false" onAction="#handleTolakAction" prefHeight="45.0" prefWidth="180.0" styleClass="button-reject" text="Tolak Permintaan" />
+                <Button fx:id="setujuiButton" mnemonicParsing="false" onAction="#handleSetujuiAction" prefHeight="45.0" prefWidth="180.0" styleClass="button-approve" text="Terima &amp; Pinjamkan" />
+            </children>
+            <VBox.margin>
+                <Insets top="10.0" />
+            </VBox.margin>
+        </HBox>
+
+    </children>
+</VBox>
